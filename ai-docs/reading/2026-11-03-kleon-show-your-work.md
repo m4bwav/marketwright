@@ -1,6 +1,6 @@
 # Reading: Show Your Work! (Austin Kleon, 2014)
 
-Workman Publishing, 2014. About 17,000 words: ten short chapters plus an opener and "What Now?". Read 2026-11-03 with readwright from a copy of Mark's download (`D:/RawStorage/BigDownloads/Unorganized/show_your_work_10_ways_to_share_your_creativity_an.epub`). Each chapter was read from its start (400 to 900 words), so the later parts of the longer chapters were not read in full. Paraphrased below; nothing is quoted at length.
+Workman Publishing, 2014. About 17,000 words: ten short chapters plus an opener and "What Now?". Read 2026-11-03 with readwright from a copy of Mark's download (`<books folder>/Unorganized/show_your_work_10_ways_to_share_your_creativity_an.epub`). Each chapter was read from its start (400 to 900 words), so the later parts of the longer chapters were not read in full. Paraphrased below; nothing is quoted at length.
 
 **Verdict:** short, sound and close to the plugin's own stance. It is a book about habits, not tactics: share the process in small daily pieces, be a good member of your scene before you ask it for anything, and ask for money plainly once the work deserves it. It has no data, and the platform names date from 2014, but the principles have aged well and map almost one to one onto a solo developer's devlog. Nothing in it weakens the ethics line, though two passages need a caveat before they are used for sales. Status in the beat's literature: `distilled`.
 
