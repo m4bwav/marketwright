@@ -1,6 +1,6 @@
 # Reading: Indie Game Marketing Secrets (Mathur, Doan, Hayner, 2017)
 
-Black Shell Media, Kindle, 2 April 2017 (ASIN B06Y1B17L2). Its metadata names Raghav Mathur, Daniel Doan and Raquel Hayner as authors. About 9,000 words, 11 chapters. Read 2026-11-03 with readwright from a copy of Mark's download (`<books folder>/Unorganized/Indie Game Marketing Secrets .../`). Paraphrased below; nothing is quoted at length.
+Black Shell Media, Kindle, 2 April 2017 (ASIN B06Y1B17L2). Its metadata names Raghav Mathur, Daniel Doan and Raquel Hayner as authors. About 9,000 words, 11 chapters. Read 2026-11-03 with readwright. Paraphrased below; nothing is quoted at length.
 
 **Verdict:** thin and dated. It is a studio's marketing brochure more than a field guide: no data and no sources, and the platform advice is from 2016 (140-character tweets, Vine, Steam's 2016 launch impressions, "a dollar a day" Facebook boosts). A few practices hold up and agree with the kb. Nothing in it changes a rule. Status in the beat's literature: `distilled`.
 
