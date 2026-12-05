@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20261205-1 · 2026-12-05 · Budget counts only read text (0.4.7)
+- because: user request (yellow size rows came from scripts and content that never enter the model's context)
+- files: scripts/budget.py
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 100, yellow 175, 65 KB today). Raw installed size, tracked repository size and the largest file under skills/ are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
+
 ### C-20261119-1 · 2026-11-19 · Web demo wishlist funnel
 - because: user request (technique harvest 2026-11-19, demo wishlist funnel)
 - files: references/plan.md, tests/test_mkw.py
