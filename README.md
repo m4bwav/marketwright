@@ -20,7 +20,7 @@ Every number carries its source and date (Valve's Steamworks docs, Chris Zukowsk
 
 ## The CLI
 
-`skills/marketwright/scripts/mkw.py`, Python 3.9+, standard library only:
+`skills/marketwright/scripts/mkw.py`, [Python 3.9+](https://github.com/m4bwav/marketwright/wiki/Install-Python), standard library only:
 
 | Command | Does |
 |---|---|
@@ -32,6 +32,8 @@ Every number carries its source and date (Valve's Steamworks docs, Chris Zukowsk
 | `communities --genre G` | communities for a genre, their self-promotion rule and check date |
 
 ## Install
+
+New to this? Start with [Getting started](https://github.com/m4bwav/marketwright/wiki/Getting-Started).
 
 ```
 claude plugin marketplace add m4bwav/marketwright
