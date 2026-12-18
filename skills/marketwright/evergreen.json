@@ -13,9 +13,9 @@
   "source": null,
   "topic": "honest indie game marketing: Steam store pages, wishlists and festivals, trailers, press and creator outreach, communities and their self-promotion rules, Roblox discovery, and the platform rules and law on reviews, endorsements and AI disclosure",
   "tier": "fast",
-  "interval_days": 21,
-  "last_checked": "2026-11-03",
-  "next_due": "2026-11-24",
+  "interval_days": 10.5,
+  "last_checked": "2026-12-18",
+  "next_due": "2026-12-28",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -32,12 +32,18 @@
       "m": null,
       "interval_after": 21,
       "note": "created"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.6,
+      "interval_after": 10.5,
+      "note": "Next Fest Feb 2027 cancelled, June 2027 deadlines into kb/steam.md; regulators and tooling quiet; cost: searches 3 · fetches 2 · tool calls 6"
     }
   ],
   "counts": {
     "learnings": 1,
     "changes": 1,
-    "research": 5,
+    "research": 6,
     "tests": 2
   },
   "consolidate_every": 25,
