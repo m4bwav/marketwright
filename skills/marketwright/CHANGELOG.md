@@ -2,6 +2,10 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20261218-1 · 2026-12-18 · Next Fest: February 2027 cancelled, June 2027 deadlines
+- because: R-20261218-1
+- files: kb/steam.md (Next Fest and themed fests)
+
 ### C-20261205-1 · 2026-12-05 · Budget counts only read text (0.4.7)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
 - files: scripts/budget.py
