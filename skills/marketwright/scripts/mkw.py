@@ -18,7 +18,7 @@ import struct
 import sys
 from pathlib import Path
 
-VERSION = "0.4.8"
+VERSION = "0.4.9"
 HERE = Path(__file__).resolve().parent
 KB = HERE.parent / "kb"
 
