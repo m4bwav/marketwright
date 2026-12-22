@@ -2,6 +2,10 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20261221-1 · 2026-12-21 · Text-game trailers; demo-centred third-party events (0.4.8)
+- because: a developer's trailer write-up (https://www.realmcreationstudios.com/p/sixty-four-seconds) and Steam's post on third-party events
+- files: references/trailer.md (step 3), kb/steam.md (Next Fest and themed fests), version fields
+
 ### C-20261218-1 · 2026-12-18 · Next Fest: February 2027 cancelled, June 2027 deadlines
 - because: R-20261218-1
 - files: kb/steam.md (Next Fest and themed fests)
