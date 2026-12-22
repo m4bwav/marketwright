@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20261222-1 · 2026-12-22 · The description fits every agent (0.4.9)
+- because: Copilot CLI drops a skill whose description is over 1,024 characters (the limit of the Agent Skills format) and Codex cuts it there, so the skill was missing in one agent and lost its last triggers in the other (https://docs.nvidia.com/skills/skillevaluator/harness-check)
+- files: SKILL.md (description), tests/test_mkw.py, version fields
+- The description went from 1065 to 1011 characters and keeps its triggers. One of them now says 'how many copies will 5000 wishlists sell'.
+
 ### C-20261221-1 · 2026-12-21 · Text-game trailers; demo-centred third-party events (0.4.8)
 - because: a developer's trailer write-up (https://www.realmcreationstudios.com/p/sixty-four-seconds) and Steam's post on third-party events
 - files: references/trailer.md (step 3), kb/steam.md (Next Fest and themed fests), version fields
