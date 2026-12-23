@@ -1,16 +1,16 @@
 # Continue: marketwright (honest indie game marketing plugin)
 
-Start a session in `D:\m4bwa\Claude\Projects\Ai` with:
+Start a session in the folder that holds this clone with:
 
 ```
-Execute D:/m4bwa/Claude/Projects/Ai/marketwright/ai-docs/plans/2026-11-02-marketwright-continue-prompt.md
+Execute ai-docs/plans/2026-11-02-marketwright-continue-prompt.md
 ```
 
 This prompt does not change between sessions. State lives in `ai-docs/HANDOFF.md`.
 
 ## 1. Load state (read, do not redo)
 
-1. `D:\m4bwa\.claude\CLAUDE.md` and `C:\Users\m4bwa\.claude\CLAUDE.md`: no AI attribution, PR merge and release rules, document in `ai-docs/`, end with this prompt.
+1. The workspace's own `CLAUDE.md` and `~/.claude/CLAUDE.md`: no AI attribution, PR merge and release rules, document in `ai-docs/`, end with this prompt.
 2. `Ai/marketwright/ai-docs/HANDOFF.md` (state, what waits on Mark, next steps), then `ai-docs/log.md` and `ai-docs/decisions/`.
 3. `Ai/marketwright/AGENTS.md` (repo rules) and `skills/marketwright/SKILL.md` with its `evergreen.json`.
 4. Skills to read before using them: `evergreen-test` and `evergreen-tune` (evals), `evergreen-worth`, `everscout-scan` (the beat `indie-game-marketing`, folder `Ai/indie-ai-scout/beats/indie-game-marketing`), `everscout-library` (books), `readwright` (for a provided book).
@@ -39,4 +39,4 @@ At a stop point, record the question in HANDOFF.md under "Waiting on Mark" and c
 
 ## 5. Hand-over
 
-Before stopping: append to `ai-docs/log.md`, rewrite `ai-docs/HANDOFF.md` (state, waiting on Mark, next steps), update the backlog entry's status line in `Ai/plugin-backlog/new-plugins.md` if the status changed, commit. End the reply with the same start command as above and the folder to start in (`D:\m4bwa\Claude\Projects\Ai`).
+Before stopping: append to `ai-docs/log.md`, rewrite `ai-docs/HANDOFF.md` (state, waiting on the owner, next steps), update the backlog entry's status line in `Ai/plugin-backlog/new-plugins.md` if the status changed, commit. End the reply with the same start command as above and the folder to start in (the folder that holds this clone).
