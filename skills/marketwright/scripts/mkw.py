@@ -18,7 +18,7 @@ import struct
 import sys
 from pathlib import Path
 
-VERSION = "0.4.9"
+VERSION = "0.4.10"
 HERE = Path(__file__).resolve().parent
 KB = HERE.parent / "kb"
 
@@ -354,13 +354,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="mkw.py", description=__doc__.split("\n")[0])
     p.add_argument("--version", action="version", version="mkw.py " + VERSION)
     sub = p.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("assets"); s.add_argument("folder"); s.set_defaults(f=cmd_assets)
-    s = sub.add_parser("timeline"); s.add_argument("--release", required=True); s.add_argument("--nextfest")
+    s = sub.add_parser("assets", help="match images to Steam's asset sizes and list what is missing"); s.add_argument("folder"); s.set_defaults(f=cmd_assets)
+    s = sub.add_parser("timeline", help="milestones back from a release date: Next Fest, reviews, sales to avoid"); s.add_argument("--release", required=True); s.add_argument("--nextfest")
     s.set_defaults(f=cmd_timeline)
-    s = sub.add_parser("wishlists"); s.add_argument("--count", type=int, required=True); s.set_defaults(f=cmd_wishlists)
-    s = sub.add_parser("lint"); s.add_argument("page"); s.set_defaults(f=cmd_lint)
-    s = sub.add_parser("ethics"); s.add_argument("plan"); s.set_defaults(f=cmd_ethics)
-    s = sub.add_parser("communities"); s.add_argument("--genre", required=True)
+    s = sub.add_parser("wishlists", help="first-week and first-month sales ranges from published ratios"); s.add_argument("--count", type=int, required=True); s.set_defaults(f=cmd_wishlists)
+    s = sub.add_parser("lint", help="check a Steam page against Valve's written rules"); s.add_argument("page"); s.set_defaults(f=cmd_lint)
+    s = sub.add_parser("ethics", help="flag tactics in a plan that a community would call slimy, with the honest version"); s.add_argument("plan"); s.set_defaults(f=cmd_ethics)
+    s = sub.add_parser("communities", help="communities for a genre, with their self-promotion rule and its check date"); s.add_argument("--genre", required=True)
     s.add_argument("--general", action="store_true", help="also list the general indie spaces")
     s.set_defaults(f=cmd_communities)
     a = p.parse_args(argv)

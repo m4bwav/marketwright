@@ -4,6 +4,11 @@ Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TE
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20261222-2 · 2026-12-22 · The help explains every command (0.4.10)
+- because: `--help` is what an agent reads first, and it printed bare names there, so what a command does had to be guessed or read from the source
+- files: scripts/mkw.py, tests/test_mkw.py, version fields
+- `--help` explains its six commands. A test fails when a command has no such line.
+
 ### C-20261222-1 · 2026-12-22 · The description fits every agent (0.4.9)
 - because: Copilot CLI drops a skill whose description is over 1,024 characters (the limit of the Agent Skills format) and Codex cuts it there, so the skill was missing in one agent and lost its last triggers in the other (https://docs.nvidia.com/skills/skillevaluator/harness-check)
 - files: SKILL.md (description), tests/test_mkw.py, version fields

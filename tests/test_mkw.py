@@ -33,6 +33,21 @@ def run(argv):
     return code, out.getvalue()
 
 
+class EveryCommandHasAHelpLine(unittest.TestCase):
+    def test_help_explains_each_command(self):
+        import re
+        import subprocess
+        for group in ([], None):
+            if group is None:
+                continue
+            r = subprocess.run([sys.executable, "-X", "utf8", mkw.__file__, *group, "--help"], capture_output=True, text=True, encoding="utf-8")
+            part = r.stdout.split("positional arguments:", 1)[1]
+            names = re.sub(r"\s", "", re.search(r"\{([^}]*)\}", part).group(1)).split(",")
+            self.assertGreater(len(names), 2)
+            for name in names:
+                self.assertRegex(part, r"(?m)^    %s(?: \([^)]*\))?(?:  +\S| *\n {10,}\S)" % re.escape(name), name)
+
+
 class Assets(unittest.TestCase):
     def test_sizes_from_headers(self):
         with tempfile.TemporaryDirectory() as t:
