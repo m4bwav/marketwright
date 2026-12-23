@@ -1,5 +1,7 @@
 # Research: marketwright
 
+Related: [CHANGELOG.md](CHANGELOG.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TESTS.md).
+
 Findings that back [SKILL.md](SKILL.md). Full notes with every URL: the repository's `ai-docs/research/` (2026-11-02 survey and its four parts). Protocol: MAINTENANCE.md.
 
 Topic: honest indie game marketing: Steam store pages, wishlists and festivals, trailers, press and creator outreach, communities and their self-promotion rules, Roblox discovery, and the platform rules and law on reviews, endorsements and AI disclosure. Tier `fast`. Last refresh 2026-11-03; next due 2026-11-24.

@@ -1,5 +1,7 @@
 # Tests: marketwright
 
+Related: [RESEARCH.md](RESEARCH.md), [CHANGELOG.md](CHANGELOG.md), [LEARNINGS.md](LEARNINGS.md).
+
 Test runs for [SKILL.md](SKILL.md). Cases live in `evals/evals.json`; unit tests for `mkw.py` in the repository's `tests/`. A test passes on evidence (a tool call in the trace, a file, a marker), never on the transcript's claim. Entry shape: `### T-YYYYMMDD-n · date · harness · env · passed/total`, failing cases one per line, then `led to:`. Newest first.
 
 ## Runs
