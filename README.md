@@ -40,6 +40,8 @@ claude plugin marketplace add m4bwav/marketwright
 claude plugin install marketwright@marketwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/marketwright`.
+
 Other agents: copy `skills/marketwright/` into your agent's skills folder.
 
 ## Works with
