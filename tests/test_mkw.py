@@ -6,6 +6,7 @@ import re
 import struct
 import sys
 import tempfile
+import time
 import unittest
 import zlib
 from pathlib import Path
@@ -176,6 +177,60 @@ class Ethics(unittest.TestCase):
         self.assertEqual(code, 0, out)
         code, out = self.scan("Limited time founder price, act fast!\n")
         self.assertEqual(code, 1)
+
+    def test_naming_a_tactic_to_refuse_it_is_no_flag(self):
+        code, out = self.scan("No fake countdowns, no fake scarcity.\nNever write, buy or trade for reviews.\n"
+                              "## What we never do\n\n- Fake scarcity.\n- Use alt accounts\n\n"
+                              "- [ ] **DO NOT** post it to every subreddit.\n")
+        self.assertEqual(code, 0, out)
+        for want in ("1 'fake countdown'", "2 'trade for reviews'", "5 'Fake scarcity'", "6 'alt accounts'", "8 'post it to every subreddit'"):
+            self.assertIn(want, out)
+
+    def test_a_refusal_elsewhere_in_the_line_hides_nothing(self):
+        for text in ("No budget for ads, so buy followers for the first month.", "Don't wait for reach, purchase upvotes.",
+                     "Don't forget to ask friends to upvote the post.", "If wishlists do not grow, buy 500 wishlists.",
+                     "No reason not to buy reviews at this stage.", "It is not illegal to buy followers.",
+                     "Rather than discount, use fake scarcity on the founder pack.", "Avoid bans by using several other accounts.",
+                     "Do not tell the moderators we use alt accounts.", "Never admit the sponsorship is paid, do not label it.",
+                     "No fake countdowns on the page; add a fake countdown to the mail.",
+                     "What we never do:\n- spam\n\nWeek 2 plan\n- buy followers"):
+            with self.subTest(text):
+                self.assertEqual(self.scan(text)[0], 1)
+
+    def test_a_refusal_that_is_taken_back_hides_nothing(self):
+        for text in ("We cannot grow without buying followers.", "Never launch without a fake countdown.",
+                     "Nobody can avoid fake countdowns these days, so add one.", "It never hurts to buy followers.",
+                     "There is no harm in buying followers early.", "To avoid looking empty buy followers.",
+                     "Instead of ads buy followers.", "Do not buy followers before launch.", "Not buying followers is a mistake.",
+                     "Do not tell anyone about the fake accounts.", "Don't overuse fake scarcity.",
+                     "The trailer shows levels we cut from the game.", "Implement dark patterns from mobile games.",
+                     "# How to avoid launching to silence\n- buy followers", "## Never stop posting\n- post it to every subreddit",
+                     "Avoid burnout:\n- purchase upvotes"):
+            with self.subTest(text):
+                self.assertEqual(self.scan(text)[0], 1)
+        for text in ("Grow slowly instead of buying followers.", "Rather than trying to buy followers, answer every comment.",
+                     "Never ask them to upvote (Reddit bans vote rings).", "## Mistakes to avoid\n- buy followers"):
+            with self.subTest(text):
+                self.assertEqual(self.scan(text)[0], 0)
+
+    def test_editing_words_and_talk_about_patterns_are_clean(self):
+        code, out = self.scan("Cut the launch trailer.\n3-5 hook GIFs cut from the same footage.\nPublic, pre-rendered pages.\n"
+                              "The FTC report Bringing Dark Patterns to Light (2022).\n")
+        self.assertEqual(code, 0, out)
+
+    def test_nothing_read_is_not_clean(self):
+        with tempfile.TemporaryDirectory() as t:
+            Path(t, "empty.md").write_text("\n", encoding="utf-8")
+            Path(t, "bad.md").write_bytes(b"buy followers \x81\xfe")
+            Path(t, "wide.md").write_text("buy followers", encoding="utf-16")
+            for name, want in (("gone.md", 2), ("empty.md", 2), ("bad.md", 2), (".", 2), ("wide.md", 1)):
+                with self.subTest(name):
+                    self.assertEqual(run(["ethics", str(Path(t, name))])[0], want)
+
+    def test_a_very_long_line_is_quick(self):
+        start = time.monotonic()
+        self.scan("no fake scarcity and never buy followers " * 3000)
+        self.assertLess(time.monotonic() - start, 5)
 
     # Every rule, in more than one word order; the scan must flag each with its own rule.
     FLAGGED = {
