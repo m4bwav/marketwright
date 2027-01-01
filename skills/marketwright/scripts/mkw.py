@@ -271,7 +271,7 @@ SLIME = [
      "in-game review prompt",
      "Steam bans asking for reviews from inside the game. Ask in a Steam news post, devlog or newsletter."),
     (r"sock ?puppet|alt(ernate)? accounts?|fake accounts?|second account|burner accounts?|"
-     r"\b(make|create|open|use|from|with)\b[^.\n]{0,20}\b(several|a few|multiple|extra|other|new)\b[^.\n]{0,10}accounts|"
+     r"\b(make|making|create|creating|open|use|using|from|with)\b[^.\n]{0,20}\b(several|a few|multiple|extra|other|new)\b[^.\n]{0,10}accounts|"
      r"\b(pose|posing|pretend\w*)( to be| as)( an?)? (\w+ )?(players?|fans?|customers?)\b|"
      r"as if (they|we|i) (were|was) (an? )?(\w+ )?(players?|fans?|customers?)\b", "astroturfing",
      "Post as yourself, say you are the developer every time. Communities find sock puppets (the 2025 Trap Plan case) and the ban follows."),
@@ -290,9 +290,10 @@ SLIME = [
     (r"(post|share|crosspost|spam)\w*[^.\n]{0,30}\b(every|all|many|\d{2,}|as many)\b[^.\n]{0,15}\b(subreddits?|subs|communities|servers|forums|groups)\b",
      "mass posting",
      "Pick the two or three communities where the game fits, read each one's rules, use their flair and threads, answer comments, space posts out."),
-    (r"pre-?rendered|cinematic (footage|trailer)|target render|bullshot|(fake|mock|staged)[- ]gameplay|not (actual|real) gameplay|"
+    (r"pre-?rendered(?! (?:html|pages?|site))|cinematic (footage|trailer)|target render|bullshot|(fake|mock|staged)[- ]gameplay|not (actual|real) gameplay|"
      r"render\w*[^.\n]{0,30}\bas (actual |real |in-game )?gameplay|"
-     + near(r"\b(footage|trailer|gameplay|clips?)\b", r"\b(cut|removed|dropped|scrapped)\b", 30), "misleading footage",
+     + near(r"\b(footage|gameplay|scenes?|clips?)\b", r"\b(we|i|since|later|was|were|been|got) (cut|removed|dropped|scrapped)\b|\b(cut|removed|dropped|scrapped) "
+            r"(builds?|versions?|content|features?|levels?|areas?|modes?|bosses|boss|mechanics?|from (the )?(game|build|release))\b", 30), "misleading footage",
      "Show the game as it plays. Label early footage (work in progress). A disclaimer does not cure a misleading ad (ASA, Playrix 2020)."),
     (r"(fake|artificial) (scarcity|urgency)|only \d+ (copies|keys) left|\bhurry\b|(last chance|limited time|ending soon)(?![^.\n]{0,60}\b(until|ends?|on) \w+ \d)", "urgency without a real date",
      "Grey zone: a real offer is fine. Give the true end date and keep it; never fake stock or countdowns."),
@@ -311,25 +312,64 @@ SLIME = [
      "Never organise or invite review bombs, for or against anyone."),
     (r"\bg2a\b|kinguin|eneba|key resell\w*|(grey|gray)[- ]market", "grey-market keys",
      "Sell through Steam and stores you trust; send creator keys yourself, log them, and vet requesters (Valve warns of fake journalists)."),
-    (r"dark pattern|confirmshaming|fomo (pop|timer)|fake (countdown|timer)|pay to (skip|win)[^.\n]{0,20}nag", "dark pattern",
+    (r"\b(use|using|add|adding|apply|borrow|try|copy|a few|some|our) [^.\n]{0,20}\bdark patterns?|confirmshaming|fomo (pop|timer)|fake (countdown|timer)|pay to (skip|win)[^.\n]{0,20}nag", "dark pattern",
      "Remove it. A store page or game that tricks players costs more goodwill than it earns."),
 ]
 
 
-def cmd_ethics(a):
-    text = Path(a.plan).read_text(encoding="utf-8")
-    hits = []
+# A plan that names a tactic to refuse it is an honest plan: "No fake countdowns", or a list under "What we never do".
+NEVER = (r"\b(?:no|(?<!reason )not|never|avoid\w*|without|nor|refus\w+|reject\w*|forbid\w*|forbidden|bans?|banned|prohibit\w*|cannot|instead of|rather than|(?:do|does|did|must|should|will|would) not)\b"
+         r"|\b(?:don|won|can|doesn|didn|shouldn|mustn|wouldn)['\u2019]?t\b")
+# at most five words between the refusal and the tactic, none of which turns the sentence round ("no budget, so buy followers");
+# a comma only inside a list that ends in "or" ("never write, buy or trade for reviews")
+REFUSED = re.compile(r"(?:" + NEVER + r")(?! (?:only|just|matter|problem|longer|need|one|reason|budget|enough|forget|hesitate|wait|stop|worry|miss|be))"
+                     r"[\s\"'\u201c*_(:]*(?:(?!(?:so|but|just|then|until|unless|because|by|with|who|hurt|if|when|and|not|no|we|i|illegal|against|wrong|bad|afraid|shy|admit|mention|reveal|disclose|say)\b)"
+                     r"[\w/'\u2019-]+(?:,(?=[^.;:!?\n]*\bor\b[^,]*$))?[\s\"*_(]+){0,5}$", re.I)
+REFUSED_AFTER = re.compile(r"\w*[*_\s]*(?:to avoid|(?:is|are) (?:banned|forbidden|prohibited|not allowed|off the table)|(?::|-|\u2013|\u2014) never)\b", re.I)
+REFUSAL_HEAD = re.compile(r"\bavoid\b|\bnever\b|\bdon['\u2019]?ts?\b|\bdo not\b|\bnot to do\b|\bwon['\u2019]?t\b|\bred lines?\b|\bno-?gos?\b|\brefus|\bforbidden\b|\bbanned\b|\bprohibited\b", re.I)
+
+
+def scan_ethics(text):
+    """(line, rule, words, honest version, refused) for each tactic a line names; refused: the plan names it to rule it out."""
+    hits, head = [], False
     for n, line in enumerate(text.splitlines(), 1):
+        bare = line.strip()
+        item = re.match(r"(?:[-*+>|]|\d+[.)])\s", bare)
+        if bare.startswith("#") or (bare and not item and re.search(r":[*_\s]*$", bare)) or re.fullmatch(r"(\*\*|__).+\1", bare):
+            head = bool(REFUSAL_HEAD.search(bare))
+        elif bare and not item:
+            head = False
         for pat, what, honest in SLIME:
-            m = re.search(pat, line, re.I)
-            if m:
-                hits.append((n, what, m.group(0), honest))
+            found = [(m, bool(head and item or REFUSED.search(line[max(0, m.start() - 200):m.start()]) or REFUSED_AFTER.match(line[m.end():m.end() + 80])))
+                     for m in re.finditer(pat, line, re.I)]
+            if found:  # one planned use outweighs any refusal in the same line
+                m, refused = min(found, key=lambda x: x[1])
+                hits.append((n, what, m.group(0), honest, refused))
+    return hits
+
+
+def cmd_ethics(a):
+    try:
+        raw = Path(a.plan).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    except (OSError, UnicodeDecodeError) as exc:
+        print("cannot read %s: %s" % (a.plan, exc), file=sys.stderr)
+        return 2
+    if not text.strip():
+        print("%s is empty: nothing was scanned" % a.plan, file=sys.stderr)
+        return 2
+    every = scan_ethics(text)
+    hits = [h[:4] for h in every if not h[4]]
+    refused = {h[0]: h[2] for h in every if h[4] and h[0] not in {x[0] for x in hits}}
     seen = set()
     for n, what, frag, honest in hits:
         if (n, what) in seen:
             continue
         seen.add((n, what))
         print("line %d: %s ('%s')\n  honest version: %s" % (n, what, frag, honest))
+    if refused:
+        print("not counted, the plan names them to refuse them (read these lines to be sure): "
+              + "; ".join("%d '%s'" % r for r in sorted(refused.items())))
     print("%d flagged. The scan finds words, not intent: still ask of every step, would this embarrass you if the "
           "community saw how it was done?" % len(seen))
     return 1 if seen else 0

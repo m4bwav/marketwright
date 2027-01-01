@@ -4,6 +4,13 @@ Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TE
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20270101-1 · 2027-01-01 · The ethics scan reads a refusal as a refusal (0.4.11)
+- because: run over 113 marketing, launch and retention plans of other makers on GitHub, the scan raised 65 flags and about three of them were real. "No fake countdowns" was flagged, and so was "cut the launch trailer"
+- files: scripts/mkw.py (`scan_ethics`), kb/ethics.md (Grey zones), tests/test_mkw.py, version fields; decision: the repository's `ai-docs/decisions/2027-01-01-refused-tactics-are-listed.md`
+- A tactic the plan rules out ("never", "do not", a list under "What we avoid") is listed on a line of its own and no longer counted. The word "cut" counts only for content that was cut from the game, and "dark pattern" only when the plan means to use one. Same 113 plans: 13 flags, 23 refusals listed. 117 fresh plans: 14 flags (42 before), 18 refusals, every one read and right. Of 15 tricky real uses written afterwards it flags 13, one more is on the refusal line, and one is missed, as before.
+- A plan that is missing, empty or no text ends with exit 2; an empty one had passed as clean.
+- From Eyal, Hooked (2014), ch. 2 and 5: one line on calling players back. Rules for guilt notices, imported contacts, ticked boxes and prices timed to attachment were written and dropped: 2 hits in the 113 plans, neither a plan to use one.
+
 ### C-20261222-2 · 2026-12-22 · The help explains every command (0.4.10)
 - because: `--help` is what an agent reads first, and it printed bare names there, so what a command does had to be guessed or read from the source
 - files: scripts/mkw.py, tests/test_mkw.py, version fields

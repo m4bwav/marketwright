@@ -34,6 +34,7 @@ Never decide a deal (sponsor, bundle, key reseller, paid placement) while the ne
 - **Building hype**: promise what the game is. The gap between promise and game turns into negative reviews and refunds; accurate expectations beat high ones (the textbook's ch. 3 claims the opposite; rejected).
 - **Unconfirmed features**: fans hear any mention as a promise, so a feature not yet certain stays out of devlogs, interviews and replies until it is in the build (Futter 2017, p. 224).
 - **Shortages and launch stock**: report real limits (keys, playtest slots) truthfully; never invent them to drive urgency.
+- **Calling players back** (mail, push, reminders): only people who ticked an empty box themselves, one message with one reason that is news to them, and a way out. Never guilt for a missed day, never their contacts, never "you will lose" something you made up. [Eyal, *Hooked*, chs. 2 and 5, turned round]
 - **Early footage**: fine labelled "work in progress" and shown as it plays.
 - **Asking for wishlists**: fine in your own posts, news and trailers' end cards; never as a swap.
 - **Bonuses and deluxe editions**: fine when every item is real and described exactly; never pad a bundle with trivial items to inflate its value, and never make refunds, unsubscribing or leaving the community harder (a "barrier to switch" is a dark pattern; give players reasons to stay instead). [Kurtz, *Overdeliver*, chs. 5 and 8]
