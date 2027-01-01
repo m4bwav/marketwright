@@ -292,6 +292,7 @@ SLIME = [
      "Pick the two or three communities where the game fits, read each one's rules, use their flair and threads, answer comments, space posts out."),
     (r"pre-?rendered(?! (?:html|pages?|site))|cinematic (footage|trailer)|target render|bullshot|(fake|mock|staged)[- ]gameplay|not (actual|real) gameplay|"
      r"render\w*[^.\n]{0,30}\bas (actual |real |in-game )?gameplay|"
+     r"\btrailer\b[^.\n]{0,15}\b(show|use|ha[sd]|have|includ|featur|contain)\w*\b[^.\n]{0,40}\b(we|i|was|were|been|since|later) (since |later )?(cut|removed|dropped|scrapped)\b|"
      + near(r"\b(footage|gameplay|scenes?|clips?)\b", r"\b(we|i|since|later|was|were|been|got) (cut|removed|dropped|scrapped)\b|\b(cut|removed|dropped|scrapped) "
             r"(builds?|versions?|content|features?|levels?|areas?|modes?|bosses|boss|mechanics?|from (the )?(game|build|release))\b", 30), "misleading footage",
      "Show the game as it plays. Label early footage (work in progress). A disclaimer does not cure a misleading ad (ASA, Playrix 2020)."),
@@ -312,7 +313,7 @@ SLIME = [
      "Never organise or invite review bombs, for or against anyone."),
     (r"\bg2a\b|kinguin|eneba|key resell\w*|(grey|gray)[- ]market", "grey-market keys",
      "Sell through Steam and stores you trust; send creator keys yourself, log them, and vet requesters (Valve warns of fake journalists)."),
-    (r"\b(use|using|add|adding|apply|borrow|try|copy|a few|some|our) [^.\n]{0,20}\bdark patterns?|confirmshaming|fomo (pop|timer)|fake (countdown|timer)|pay to (skip|win)[^.\n]{0,20}nag", "dark pattern",
+    (r"\b(use|using|add|adding|apply|borrow|try|copy|implement|include|build|employ|leverage|need|a few|some|our) [^.\n]{0,20}\bdark patterns?|confirmshaming|fomo (pop|timer)|fake (countdown|timer)|pay to (skip|win)[^.\n]{0,20}nag", "dark pattern",
      "Remove it. A store page or game that tricks players costs more goodwill than it earns."),
 ]
 
@@ -322,11 +323,29 @@ NEVER = (r"\b(?:no|(?<!reason )not|never|avoid\w*|without|nor|refus\w+|reject\w*
          r"|\b(?:don|won|can|doesn|didn|shouldn|mustn|wouldn)['\u2019]?t\b")
 # at most five words between the refusal and the tactic, none of which turns the sentence round ("no budget, so buy followers");
 # a comma only inside a list that ends in "or" ("never write, buy or trade for reviews")
-REFUSED = re.compile(r"(?:" + NEVER + r")(?! (?:only|just|matter|problem|longer|need|one|reason|budget|enough|forget|hesitate|wait|stop|worry|miss|be))"
-                     r"[\s\"'\u201c*_(:]*(?:(?!(?:so|but|just|then|until|unless|because|by|with|who|hurt|if|when|and|not|no|we|i|illegal|against|wrong|bad|afraid|shy|admit|mention|reveal|disclose|say)\b)"
-                     r"[\w/'\u2019-]+(?:,(?=[^.;:!?\n]*\bor\b[^,]*$))?[\s\"*_(]+){0,5}$", re.I)
+REFUSED = re.compile(r"(?P<no>" + NEVER + r")(?! (?:too|harm|shame|ban|rule|law|hurts?|look\w*|seem\w*|appear\w*|being|only|just|matter|problem|longer|need|one|reason|budget|enough|forget|hesitate|wait|stop|worry|miss|be))"
+                     r"[\s\"'\u201c*_(:]*(?P<mid>(?:(?!(?:without|hide|hiding|tell|notice|overuse|same|harm|hurts?|look\w*|so|but|just|then|until|unless|because|by|with|who|hurt|if|when|and|not|no|we|i|illegal|against|wrong|bad|afraid|shy|admit|mention|reveal|disclose|say)\b)"
+                     r"[\w/'\u2019-]+(?:,(?=[^.;:!?\n]*\bor\b[^,]*$))?[\s\"*_(]+){0,5})$", re.I)
+# the refusal is taken back: by a no in front of it ("we cannot grow without ..."), or by a condition behind the tactic ("... before launch")
+TURNED = re.compile(r"(?:" + NEVER + r"|\b(?:nobody|no one|hard to|impossible to)\b)[^.;:!?,()\n]{0,40}$", re.I)
+REOPENED = re.compile(r"\w*[^.;:!?,\n]{0,12}\b(?:before|until|yet|twice|too (?:early|soon|late|many|much|often)|(?:is|was|would be) a (?:mistake|waste|missed))\b", re.I)
 REFUSED_AFTER = re.compile(r"\w*[*_\s]*(?:to avoid|(?:is|are) (?:banned|forbidden|prohibited|not allowed|off the table)|(?::|-|\u2013|\u2014) never)\b", re.I)
-REFUSAL_HEAD = re.compile(r"\bavoid\b|\bnever\b|\bdon['\u2019]?ts?\b|\bdo not\b|\bnot to do\b|\bwon['\u2019]?t\b|\bred lines?\b|\bno-?gos?\b|\brefus|\bforbidden\b|\bbanned\b|\bprohibited\b", re.I)
+REFUSAL_HEAD = re.compile(r"(?<!how to )\bavoid\b(?=\W*$| (?:these|this|those|doing|using|at)\b| ?[(\[\u2013\u2014-])|"
+                          r"(?:\bnever\b|\bdon['\u2019]?ts?\b|\bdo not\b)(?! (?:stop|skip|miss|mind|forget|wait|worry|run|be|let|just|panic|overthink)\b)|"
+                          r"\bnot to do\b|\bwon['\u2019]?t\b|\bred lines?\b|\bno-?gos?\b|\brefus|\bforbidden\b|\bbanned\b|\bprohibited\b", re.I)
+
+
+def refuses(before, after):
+    """Does the text around a tactic rule it out? When in doubt, no: a flag too many costs one look, a hidden tactic costs the gate."""
+    if REFUSED_AFTER.match(after):
+        return True
+    m = REFUSED.search(before)
+    if not m or REOPENED.match(after):
+        return False
+    no = m.group("no").lower()
+    if no in ("instead of", "rather than") and re.sub(r"\b(?:trying|paying|going|to|a|an|the|any|some|more|your|our)\b", "", m.group("mid").lower()).strip():
+        return False  # "instead of ads buy followers"
+    return not (re.match(r"without|avoid|ban|refus|reject|forbid|prohibit", no) and TURNED.search(before[:m.start()]))
 
 
 def scan_ethics(text):
@@ -340,7 +359,7 @@ def scan_ethics(text):
         elif bare and not item:
             head = False
         for pat, what, honest in SLIME:
-            found = [(m, bool(head and item or REFUSED.search(line[max(0, m.start() - 200):m.start()]) or REFUSED_AFTER.match(line[m.end():m.end() + 80])))
+            found = [(m, bool(head and item or refuses(line[max(0, m.start() - 200):m.start()], line[m.end():m.end() + 80])))
                      for m in re.finditer(pat, line, re.I)]
             if found:  # one planned use outweighs any refusal in the same line
                 m, refused = min(found, key=lambda x: x[1])

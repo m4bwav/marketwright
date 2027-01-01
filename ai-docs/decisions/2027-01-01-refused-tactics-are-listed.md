@@ -19,6 +19,8 @@ AGENTS.md allows no weaker pattern in `mkw.py ethics` without a decision entry. 
 
 **What was kept.** Every flagged sentence in the tests, and 22 sentences where a negation stands near a real plan ("No budget for ads, so buy followers").
 
+- A refusal turned round by a second one in front ("cannot ... without"), by a condition behind it ("before launch", "until week 3") or by a word such as "hide", "tell" or "overuse" counts as a plan. In doubt the scan flags.
+
 **Limits.** A refusal in a table cell beside the tactic, and one more than five words away, still count. "Refuse keys to anyone who will not write a positive review" lands on the refusal line.
 
 **Status: accepted.** Reverse it if a real plan hides a tactic behind a "never".
