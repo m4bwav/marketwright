@@ -4,7 +4,7 @@
 
 Honest marketing for indie games. It helps a small developer get a game seen, wishlisted and bought by the people who would love it, using methods they could explain in public.
 
-- **Launch plan**: audience and hook, where the genre's players gather, a dated timeline from the store page to launch (Next Fest, demo, playtest, themed fests, discounts), sized to the hours you have.
+- **Launch plan**: audience and hook, where the genre's players gather, a dated timeline from the store page to launch (Next Fest, demo, playtest, themed fests, discounts), sized to the hours you have. It knows that the February 2027 Next Fest was cancelled, and when registration for June 2027 closes.
 - **Steam store page review**: capsule sizes and capsule text rules, tags, short description, screenshots, the trailer slot, the AI disclosure, each finding tied to Valve's rule.
 - **Trailer plan**: the hook in the first seconds, gameplay first, a cut list from your clips for cinewright or ffmpeg, GIFs and vertical cuts.
 - **Reach**: communities by genre with their self-promotion rules, press kit contents, creator and press lists and emails, devlogs and a post calendar. It drafts; you post.
@@ -28,7 +28,7 @@ Every number carries its source and date (Valve's Steamworks docs, Chris Zukowsk
 | `timeline --release YYYY-MM-DD` | milestones back from a release date: page review, Next Fest deadlines, sale clashes |
 | `wishlists --count N` | first-week and first-month sales ranges from published ratios, with sources |
 | `lint <page.json>` | Steam page lint against Valve's written rules |
-| `ethics <plan.md>` | flags tactics a community would call slimy, with the honest version |
+| `ethics <plan.md>` | flags tactics a community would call slimy, with the honest version; a tactic the plan rules out is listed and not counted |
 | `communities --genre G` | communities for a genre, their self-promotion rule and check date |
 
 ## Install

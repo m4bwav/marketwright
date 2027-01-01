@@ -1,5 +1,7 @@
 # GitHub wiki: marketwright
 
+Updated 2027-01-01 to 0.4.11, every output block rerun. Found: `mkw.py --version` of release 0.4.11 prints 0.4.10; `assets` on a missing folder and `lint` on a missing file end in a traceback.
+
 Written 2026-11-03 for 0.1.1. Working copy: `Ai/marketwright.wiki` (branch master). The wiki repository was created by saving GitHub's default Home page in the browser, then pages were pushed.
 
 Pages: Home, Getting-Started, Commands, The-Ethics-Line, Numbers-and-Sources, FAQ, Versions-and-Upgrading, Development, _Sidebar, _Footer.
