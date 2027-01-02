@@ -18,7 +18,7 @@ import struct
 import sys
 from pathlib import Path
 
-VERSION = "0.4.10"
+VERSION = "0.4.12"
 HERE = Path(__file__).resolve().parent
 KB = HERE.parent / "kb"
 
@@ -367,6 +367,21 @@ def scan_ethics(text):
     return hits
 
 
+# A post that says how few did it tells the reader that not doing it is normal (kb/wording.md).
+_N = (r"(?:[~\u2248]?\d[\d,.]*\s*%?|one|two|three|a (?:few|handful|(?:small|tiny) (?:fraction|handful|number|minority)))"
+      r"(?![\w,.])(?!\s*(?:minutes?|mins?|seconds?|hours?|days?|weeks?|clicks?|steps?|questions?|spots?)\b)")
+_DID = (r"(?:filled|answer(?:ed|s)|respon(?:ded|ses?)|repl(?:ied|ies)|review(?:ed|s)|left (?!at|in|for|to|until)[a-z]+|submi(?:tted|ssions?)|appl(?:ied|icants?|ications?)|voted|"
+        r"wishlisted|opened|clicked|joined|signed|picked|chose|chosen|selected|checked|completed|shared|returned|reports|reported|surveys)")
+_GOT = r"(?:responses?|replies|answers|applicants?|applications|takers|reviews|surveys|submissions|volunteers)"
+FEW_DID = re.compile(
+    r"\b(?:only|just|fewer than|less than|barely|a mere)\s+(?:(?:get|got|had|received|have)\s+)?%s[^.!?\n]{0,60}\b%s\b"
+    r"|\b(?:only|just|barely)\s+%s\s+(?:out )?of (?:you\b|(?:our |the )?(?:\d[\d,]*\s+)?(?:\w+ )?(?:backers|players|members|readers|fans|subscribers|testers|followers)\b)"
+    r"|\b(?:yielded|brought|got|received|had|heard|with|saw)\s+(?:back\s+)?(?:(?:from\s+)?(?:no|zero|few|hardly any)|no more than \w+)\s+%s\b"
+    r"|(?:n.t|\bnot|\bnever) (?:\w+ )?(?:had|got|gotten|received|seen) (?:any|a single|one) %s\b|\blow response rate\b"
+    r"|\b(?:nobody|no one|not (?:one|a single)|none of (?:you|our))\b(?: [^\s.!?]+){0,6}? (?:filled|answered|responded|replied|reviewed|submitted|applied|voted|signed up|volunteered|clicked|opened)\b"
+    r"|\b(?:many|most|few) (?:of (?:you|our)|players|people|backers|members)\b[^.!?\n]{0,40}\b(?:haven.t|have not|didn.t|did not|never)\b" % (_N, _DID, _N, _GOT, _GOT), re.I)
+
+
 def cmd_ethics(a):
     try:
         raw = Path(a.plan).read_bytes()
@@ -389,6 +404,10 @@ def cmd_ethics(a):
     if refused:
         print("not counted, the plan names them to refuse them (read these lines to be sure): "
               + "; ".join("%d '%s'" % r for r in sorted(refused.items())))
+    few = [(n, m.group(0)) for n, line in enumerate(text.splitlines(), 1) for m in FEW_DID.finditer(line)]
+    if few:
+        print("not counted. In a text for readers, delete the sentence with these words (it makes not doing it look normal) and say there "
+              "what the reader's answer changes: " + "; ".join("%d '%s'" % r for r in few[:8]))
     print("%d flagged. The scan finds words, not intent: still ask of every step, would this embarrass you if the "
           "community saw how it was done?" % len(seen))
     return 1 if seen else 0

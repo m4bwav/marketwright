@@ -19,7 +19,7 @@ Never decide a deal (sponsor, bundle, key reseller, paid placement) while the ne
 | Trailers or ads that show what the game is not | ASA banned Playrix ads in 2020 (a disclaimer did not help) and an Evony ad that hid the core game [E7]; Aliens: Colonial Marines, $1.25M settlement offer (2014) [E8] | refunds, rulings, reputation |
 | Undisclosed paid or gifted coverage | FTC Endorsement Guides (2023) and Disclosures 101; ASA/CAP: label "#Ad", not "Sponsored" or "Gifted" (guidance updated October 2026) [E5] | the creator's and your credibility |
 | Hidden AI use | Steam content survey [steam.md]; Clair Obscur lost Indie Game Awards wins after AI use it had denied (2025) [E10] | the denial is the scandal |
-| Fake scarcity, fake countdowns | EU UCPD and UK unfair practice rules (specific rulings not researched, UNVERIFIED) | |
+| Fake scarcity, fake countdowns | EU UCPD and UK unfair practice rules (specific rulings not researched, UNVERIFIED); gains little ([wording.md](wording.md)) | |
 | Grey-market key sites | G2A dispute, 2019; Valve warns of fake journalists [E1, E11] | chargebacks, lost sales |
 | Pay-to-skip timers built to push purchases | Players read predatory monetisation as contempt; EA's mobile Dungeon Keeper (2014) [Schreier, *Press Reset*, ch. 8] | wide backlash, preceded the studio's closure |
 

@@ -285,6 +285,36 @@ class Ethics(unittest.TestCase):
                 self.assertEqual([w for p, w, _ in mkw.SLIME if re.search(p, s, re.I)], [])
 
 
+class FewDidIt(unittest.TestCase):
+    def test_a_line_that_says_how_few_did_it(self):
+        for line in ("We sent 800 keys and only 110 of you filled in the survey.", "With only 90 reviews so far, we need your help.",
+                     "Last month's request yielded no responses from our 2,300 members.", "We only get ~12 reports from 2,300 members.",
+                     "Not a single person of 2,300 applied.", "Only a tiny fraction have left a review.", "We haven't had any applicants yet.",
+                     "Many of you are playing but haven't left a review yet.", "We noticed a low response rate.",
+                     "Only 31 of our 600 backers have made a selection."):
+            self.assertTrue(mkw.FEW_DID.search(line), line)
+        for line in ("The survey takes only 4 minutes to complete.", "If you haven't left a review yet, it helps the next player decide.",
+                     "Fake scarcity, \"only 3 left\", is out.", "Your answer decides whether crafting stays.", "12,000 of you have played the game.",
+                     "If the tool returns no response, try again.", "Only two weeks left to pick a colour."):
+            self.assertFalse(mkw.FEW_DID.search(line), line)
+
+    def test_it_is_a_note_and_not_a_flag(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "post.md"
+            p.write_text("Hello.\nOnly 31 of our 600 backers have picked a colour.\n", encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = mkw.main(["ethics", str(p)])
+        self.assertEqual(code, 0)
+        self.assertIn("2 'Only 31 of our 600 backers have picked'", out.getvalue())
+        self.assertIn("0 flagged", out.getvalue())
+
+    def test_a_long_line_is_quick(self):
+        start = time.perf_counter()
+        list(mkw.FEW_DID.finditer("only 3 of our many people " * 4000))
+        self.assertLess(time.perf_counter() - start, 3)
+
+
 class Communities(unittest.TestCase):
     def test_genre_lookup(self):
         code, out = run(["communities", "--genre", "roguelike"])
@@ -311,6 +341,13 @@ class SkillHeader(unittest.TestCase):
         found = re.search(r'(?m)^description: "([^"]+)"$', text.split("\n---", 1)[0])
         self.assertIsNotNone(found, "the description is one quoted line")
         self.assertLessEqual(len(found.group(1).encode("utf-16-le")) // 2, 1024)
+
+    def test_every_version_field_agrees(self):
+        root = Path(__file__).resolve().parents[1]  # mkw.py --version said 0.4.10 in release 0.4.11
+        want = json.loads((root / "plugin.json").read_text(encoding="utf-8"))["version"]
+        self.assertEqual(json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"], want)
+        self.assertEqual(mkw.VERSION, want)
+        self.assertIn(f'version: "{want}"', (root / "skills" / "marketwright" / "SKILL.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

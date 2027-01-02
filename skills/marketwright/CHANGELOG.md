@@ -4,6 +4,14 @@ Related: [RESEARCH.md](RESEARCH.md), [LEARNINGS.md](LEARNINGS.md), [TESTS.md](TE
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-`, `L-`, `T-` ids or "user request"). Entry shape: `### C-YYYYMMDD-n · date · summary`, then `because:`, `files:`, one sentence.
 
+### C-20270102-1 · 2027-01-02 · What wording is worth; a note on lines that say how few did it (0.4.12)
+- because: R-20270102-1. Nothing here said what copy can do, so one of two local models answered "does a countdown sell" and "is this wording proven" with invented gains of 10 to 40% in ten of ten answers, and in 43 of 80 texts that ask players for something the two told them how few had done it ("only 110 of you answered")
+- files: kb/wording.md (new), links in SKILL.md, references/store.md, references/reach.md, kb/ethics.md; scripts/mkw.py (`FEW_DID`, a note in `ethics`), tests/test_mkw.py, README.md, version fields
+- With the page the same two models did so in 15 of 80, all 15 by one of the two; on two tasks written after the page 6 of 20 instead of 14 of 20. Examples of the wrong line were taken out of the page again: that model copied them into other texts. No invented gain was left in those answers.
+- `ethics` names such a line, without counting it as a flag. It found all 15 of those, 1 harmless line in 204 plans of other makers, and misses "12 of 2,300 members sent one" without an "only". Told to delete the sentence, the model mended 10 of 15 drafts; told only what is wrong with it, none of 12.
+- `mkw.py --version` said 0.4.10 in release 0.4.11; a test now compares every version field.
+- Evals not rerun: description unchanged.
+
 ### C-20270101-1 · 2027-01-01 · The ethics scan reads a refusal as a refusal (0.4.11)
 - because: run over 113 marketing, launch and retention plans of other makers on GitHub, the scan raised 65 flags and about three of them were real. "No fake countdowns" was flagged, and so was "cut the launch trailer"
 - files: scripts/mkw.py (`scan_ethics`), kb/ethics.md (Grey zones), tests/test_mkw.py, version fields; decision: the repository's `ai-docs/decisions/2027-01-01-refused-tactics-are-listed.md`
