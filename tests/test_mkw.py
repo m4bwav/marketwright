@@ -298,6 +298,17 @@ class FewDidIt(unittest.TestCase):
                      "If the tool returns no response, try again.", "Only two weeks left to pick a colour."):
             self.assertFalse(mkw.FEW_DID.search(line), line)
 
+    def test_a_bare_ratio_or_share_says_it_too(self):
+        for line in ("41/1900 Discord members voted so far.", "We have 41 votes out of 1,900 members.", "12 of 2,300 members sent one.",
+                     "Less than 1% of players leave a review.", "7% of our followers tried the last demo.", "We have seen 7% of our community try it.", "Only 3 people have tested it.",
+                     "Hardly anyone has donated.", "Just 9 streamers activated the key."):
+            self.assertTrue(mkw.few_did(line), line)
+        for line in ("1,200 of 1,900 members voted.", "62% of players left a review.", "Level 3 of 60 is out.", "3 of 5 players can join a raid.",
+                     "Only three levels were left out.", "Updated 3/12/2026 for all players.", "5% of sales go to charity.",
+                     "0 of 0 players voted.", "A 1/2 price week for players."):
+            self.assertEqual(mkw.few_did(line), [], line)
+        self.assertEqual(len(mkw.few_did("Only 41 of 1,900 members voted.")), 1)
+
     def test_it_is_a_note_and_not_a_flag(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "post.md"
@@ -311,7 +322,8 @@ class FewDidIt(unittest.TestCase):
 
     def test_a_long_line_is_quick(self):
         start = time.perf_counter()
-        list(mkw.FEW_DID.finditer("only 3 of our many people " * 4000))
+        for line in ("only 3 of our many people " * 4000, "3 of 90 " * 12000, "1" * 50000, "5% of our " * 10000, "7 a of " * 14000):
+            mkw.few_did(line)
         self.assertLess(time.perf_counter() - start, 3)
 
 

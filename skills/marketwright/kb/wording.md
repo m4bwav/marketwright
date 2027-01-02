@@ -19,9 +19,9 @@ Quotes: pick the one from the player most like the reader, not the most famous n
 | Claim | Later tests | So |
 |---|---|---|
 | Small favour first, then the large one | worked in one of two countries in 2003, in neither in 2013 [W4] | no "follow, then wishlist, then buy" ladder for its own sake |
-| Warn what they lose, not what they gain | no difference in attitudes or intentions over 94 studies [W5] | write what the player gets |
+| Warn what they lose, not what they gain | 94 studies of health messages: no difference in attitudes or intentions, and the gain side did slightly better on behaviour [W5] | write what the player gets |
 | Too many choices stop buyers | average near zero over 63 comparisons; real when the choice is hard and the taste unsure [W6] | one link per post is tidy, not magic; explain how editions differ |
-| A time limit makes people want it | visible demand did; a time limit or small stock did not [W7] | a true end date is a service, not a lever |
+| A time limit makes people want it | scarcity moved purchases more when it showed high demand, not when it was a time limit or a small stock [W7] | a true end date is a service, not a lever |
 | "Even a small amount helps" | more people give, each gives less, same total [W8] | fine for backers' numbers, not for money |
 
 Results in journals run large: nudges moved 8.7 points there and 1.4 points in all trials of two government units [W9]. Ask for a repeat or a large field test before a "proven" trick goes into a plan.
