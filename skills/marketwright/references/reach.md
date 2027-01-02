@@ -6,7 +6,7 @@ Output: `reach-<slug>.md` with the places, the drafts and the calendar. The user
 
 1. `MKW communities --genre <genre> --general`. Keep the places where the game's players gather and devs are welcome; drop any whose self-promotion is banned or where AI content is rejected when the game uses it.
 2. For each kept place: its rule (with the check date), the format that fits (flair, weekly thread such as Screenshot Saturday, feedback thread), and what the user does there besides posting (answer questions, give feedback). Tell the user to read the rules page on the day; mark rows not read live.
-3. Each post draft says who made it ("I'm the dev"), shows the game as it plays, asks a real question or shares something useful (a lesson, a GIF of a fix), and fits that place. No cross-posting the same text everywhere.
+3. Before any post or email: [../kb/wording.md](../kb/wording.md), three habits. Each post draft says who made it ("I'm the dev"), shows the game as it plays, asks a real question or shares something useful (a lesson, a GIF of a fix), and fits that place. No cross-posting the same text everywhere.
 4. Be a regular there before you need it: answer questions, point at other devs' work (Kleon ch. 7).
 
 ## The game's own community (Discord, subreddit, Steam forum)

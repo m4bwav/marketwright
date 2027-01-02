@@ -28,7 +28,7 @@ Every number carries its source and date (Valve's Steamworks docs, Chris Zukowsk
 | `timeline --release YYYY-MM-DD` | milestones back from a release date: page review, Next Fest deadlines, sale clashes |
 | `wishlists --count N` | first-week and first-month sales ranges from published ratios, with sources |
 | `lint <page.json>` | Steam page lint against Valve's written rules |
-| `ethics <plan.md>` | flags tactics a community would call slimy, with the honest version; a tactic the plan rules out is listed and not counted |
+| `ethics <plan.md>` | flags tactics a community would call slimy, with the honest version; a tactic the plan rules out is listed and not counted; a line that tells readers how few did what you ask is named too |
 | `communities --genre G` | communities for a genre, their self-promotion rule and check date |
 
 ## Install

@@ -7,7 +7,7 @@ Output: `store-review-<slug>.md`, findings ranked by impact, each with the rule 
 3. **Judge what the script cannot**, in this order (the order a shopper meets them):
    - Capsule: does it say the genre at small-capsule size (462 x 174)? Is the name legible there? Text beyond name and subtitle is a rule break, not a style note. Judge it at real size in a row of the genre's rivals, and design the small capsule on its own rather than cropping the header. When the complaint is a low click rate, read the traffic breakdown by surface first: a broad fest audience clicks less than similar-game browsers, so the art may not be the problem.
    - First trailer: gameplay in the first seconds, readable muted, the core loop shown. Handoff: references/trailer.md.
-   - Short description: genre, hook and the player's verb in the first sentence; no time-bound phrases.
+   - Short description: genre, hook and the player's verb in the first sentence; no time-bound phrases. Wording moves sales little; what holds: [../kb/wording.md](../kb/wording.md).
    - Screenshots: first four show the core loop at play, not menus or art; varied; all are gameplay.
    - Tags: the first five are the genre a buyer would search, in order of truth, not of popularity.
    - About section: GIFs of play, short paragraphs, textless images where it will be localised.
